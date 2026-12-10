@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">✦ dayflow</div>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav active" data-view="dashboard">▦ Dashboard</button>
+      <button class="nav" data-view="list">☷ All Tasks</button>
+      <button class="nav" data-view="calendar">▦ Calendar</button>
+      <button class="nav" data-view="people">♙ People</button>
+      <div class="side-note">✳ Small steps, big progress.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <button id="newTaskButton" class="primary">+ New Task</button>
+      </header>
+      <div id="message" role="status"></div><div class="hero"><div class="hero-copy"><span class="hero-kicker">✦ YOUR DAILY RESET</span><h2>Make today <em>feel lighter.</em></h2><p>One little task at a time. Keep everything organized without the overwhelm.</p></div><div class="hero-graphic" aria-hidden="true"><div class="graphic-card back">☀<span>PLAN YOUR DAY</span></div><div class="graphic-card front"><b>✓</b><strong>You're doing<br>amazing!</strong><span>✳</span></div></div></div>
+      <section id="dashboardView" class="view">
+        <div class="stats">
+          <div class="stat"><span>Total tasks</span><strong id="totalCount">0</strong></div>
+          <div class="stat"><span>To do</span><strong id="todoCount">0</strong></div>
+          <div class="stat"><span>Completed</span><strong id="doneCount">0</strong></div>
+          <div class="stat"><span>Overdue</span><strong id="overdueCount">0</strong></div>
+        </div>
+        <div class="panel"><div class="panel-heading"><h2>Upcoming tasks</h2><button class="text-button" data-go="list">View all</button></div><div id="upcomingTasks"></div></div>
+      </section>
+      <section id="listView" class="view hidden">
+        <div class="panel"><div class="panel-heading"><h2>All tasks</h2><div class="filters"><label for="personFilter">Assigned to</label><select id="personFilter"><option value="all">Everyone</option></select><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="open">To do</option><option value="done">Completed</option></select></div></div><div id="allTasks"></div></div>
+      </section>
+      <section id="calendarView" class="view hidden">
+        <div class="panel"><div class="panel-heading"><h2 id="monthTitle">Calendar</h2><div class="calendar-controls"><label for="calendarPerson">Assigned to</label><select id="calendarPerson"><option value="all">Everyone</option></select><button id="prevMonth" aria-label="Previous month">‹</button><button id="todayButton">Today</button><button id="nextMonth" aria-label="Next month">›</button></div></div><div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendarGrid" class="calendar-grid"></div><p class="hint">Recurring tasks are shown on their scheduled dates. Tasks without due dates appear in List view.</p></div>
+      </section>
+      <section id="peopleView" class="view hidden"><div class="panel"><div class="panel-heading"><h2>People</h2></div><p class="hint">Add someone once, then select them when creating tasks. Names are not case-sensitive.</p><form id="personForm" class="person-form"><input id="newPersonName" maxlength="80" placeholder="Person name (e.g. Alex)" required><button class="primary" type="submit">Add person</button></form><div id="peopleList"></div></div></section>
+    </main>
+  </div>
+  <dialog id="taskDialog">
+    <form id="taskForm" class="task-form">
+      <div class="dialog-heading"><h2>Add a task</h2><button type="button" id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
+      <label for="taskName">Task name <span class="required">*</span></label><input id="taskName" maxlength="150" required placeholder="e.g. Take out the trash">
+      <label for="assignedTo">Assigned to <small>(optional)</small></label><select id="assignedTo"><option value="">Unassigned</option></select>
+      <label for="dueDate">Due date <small>(optional)</small></label><input id="dueDate" type="date">
+      <label for="repeat">Repeat</label><select id="repeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select>
+      <p class="hint">Repeating tasks need a due date. Completing one occurrence will schedule the next one.</p>
+      <div class="dialog-actions"><button type="button" id="cancelTask">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
